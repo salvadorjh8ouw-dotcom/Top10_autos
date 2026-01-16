@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historia de las Marcas de Autos - Automóviles Legendarios</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Roboto+Slab:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables CSS */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #e74c3c;
+            --accent: #3498db;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --gray: #95a5a6;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --transition: all 0.3s ease;
+        }
+
+        /* Reset y estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Roboto Slab', serif;
+            line-height: 1.7;
+            color: #333;
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; }
+        h3 { font-size: 1.8rem; }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .animated {
+            animation-duration: 1s;
+            animation-fill-mode: both;
+        }
+
+        .fade-in {
+            animation-name: fadeIn;
+        }
+
+        .slide-left {
+            animation-name: slideInLeft;
+        }
+
+        .slide-right {
+            animation-name: slideInRight;
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Header y Navegación */
+        header {
+            background-color: rgba(26, 37, 47, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .header-scrolled {
+            background-color: var(--dark);
+            padding: 10px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            transition: var(--transition);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--secondary);
+            font-size: 2.5rem;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .logo-text span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('jesler.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 100%;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            margin-top: 20px;
+        }
+
+        .hero-cta:hover {
+            background-color: white;
+            color: var(--dark);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-car {
+            position: absolute;
+            bottom: 0;
+            right: 10%;
+            width: 600px;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+
+        /* Intro Section */
+        .intro {
+            background-color: white;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--secondary);
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        .intro-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+            background-color: var(--light);
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+
+        .stat-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-text {
+            font-size: 1rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .intro-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .intro-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Brands Section */
+        .brands {
+            background-color: var(--light);
+        }
+
+        .brands-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background-color: white;
+            border: 2px solid var(--gray);
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        .brands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .brand-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            height: 100%;
+        }
+
+        .brand-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .brand-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .brand-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .brand-card:hover .brand-image img {
+            transform: scale(1.1);
+        }
+
+        .brand-year {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .brand-content {
+            padding: 30px;
+        }
+
+        .brand-logo {
+            height: 60px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-logo img {
+            max-height: 100%;
+            max-width: 200px;
+        }
+
+        .brand-name {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .brand-country {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--dark);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .brand-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .brand-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .brand-features li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .brand-features i {
+            color: var(--success);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .brand-link {
+            display: inline-block;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 10px 0;
+        }
+
+        .brand-link:hover {
+            color: var(--dark);
+        }
+
+        .brand-link i {
+            margin-left: 5px;
+            transition: var(--transition);
+        }
+
+        .brand-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Timeline Section */
+        .timeline {
+            background-color: white;
+            position: relative;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+
+        .timeline-item {
+            margin-bottom: 50px;
+            position: relative;
+            width: 50%;
+            padding: 20px;
+        }
+
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+            padding-right: 50px;
+        }
+
+        .timeline-item:nth-child(even) {
+            left: 50%;
+            padding-left: 50px;
+        }
+
+        .timeline-year {
+            position: absolute;
+            top: 0;
+            background-color: var(--accent);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-year {
+            right: -70px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-year {
+            left: -70px;
+        }
+
+        .timeline-content {
+            background-color: var(--light);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--light);
+            transform: rotate(45deg);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -10px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -10px;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            color: white;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--secondary);
+        }
+
+        .footer-about p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .contact-item i {
+            color: var(--secondary);
+            font-size: 1.2rem;
+            width: 30px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 99;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--dark);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-car {
+            font-size: 4rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        .loader-text {
+            color: white;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+        }
+
+        .progress-bar {
+            width: 200px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin-top: 20px;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background-color: var(--secondary);
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.2rem; }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-car {
+                width: 400px;
+                right: 5%;
+            }
+            
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .brands-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                left: 0 !important;
+                padding-left: 70px !important;
+                padding-right: 20px !important;
+                text-align: left !important;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-year,
+            .timeline-item:nth-child(even) .timeline-year {
+                left: 0;
+                right: auto;
+            }
+            
+            .timeline-item:nth-child(odd) .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -10px;
+                right: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 80px);
+                background-color: var(--dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero {
+                background-attachment: scroll;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-car {
+                display: none;
+            }
+            
+            .brands-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .intro-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            section {
+                padding: 60px 0;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-car">
+            <i class="fas fa-car"></i>
+        </div>
+        <div class="loader-text">CARGANDO HISTORIA AUTOMOTRIZ</div>
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container header-content">
+            <a href="#" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="logo-text">AUTO<span>HISTORIA</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#intro">Introducción</a></li>
+                <li><a href="#brands">Marcas</a></li>
+                <li><a href="#timeline">Línea de Tiempo</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content animated fade-in">
+            <div class="hero-badge animated slide-left">DESCUBRE LA HISTORIA</div>
+            <h1 class="hero-title animated slide-right">LEGADO AUTOMOTRIZ</h1>
+            <p class="hero-subtitle animated fade-in">
+                Explora la fascinante historia de las 10 marcas de autos más icónicas del mundo. 
+                Desde los primeros modelos hasta las supercarros modernas, descubre cómo la innovación 
+                y la pasión por los automóviles han dado forma a la industria.
+            </p>
+            <a href="#brands" class="hero-cta animated pulse">Explorar Marcas</a>
+        </div>
+        
+        <div class="hero-car animated float">
+            <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+                <!-- Car SVG representation -->
+                <rect x="100" y="150" width="400" height="60" rx="10" fill="#e74c3c"/>
+                <rect x="120" y="100" width="360" height="50" rx="10" fill="#e74c3c"/>
+                <circle cx="180" cy="210" r="30" fill="#2c3e50"/>
+                <circle cx="420" cy="210" r="30" fill="#2c3e50"/>
+                <rect x="130" y="120" width="100" height="40" fill="rgba(255,255,255,0.2)"/>
+                <rect x="370" y="120" width="100" height="40" fill="rgba(255,255,255,0.2)"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro" id="intro">
+        <div class="container">
+            <h2 class="section-title animated">Historia Automotriz en Resumen</h2>
+            
+            <div class="intro-content">
+                <div class="intro-text animated slide-left">
+                    <p>
+                        La industria automotriz ha sido testigo de una evolución extraordinaria desde 
+                        los primeros vehículos a vapor del siglo XVIII hasta los autos eléctricos 
+                        autónomos del siglo XXI. Cada marca tiene su propia historia única, llena de 
+                        innovaciones, desafíos y momentos icónicos.
+                    </p>
+                    <p>
+                        En esta página exploraremos 10 de las marcas más influyentes que han dejado 
+                        una huella imborrable en la historia del automóvil. Desde los lujosos sedanes 
+                        europeos hasta los muscle cars americanos, cada una ha contribuido a dar forma 
+                        a la movilidad moderna.
+                    </p>
+                    
+                    <div class="intro-stats">
+                        <div class="stat-item animated fade-in">
+                            <div class="stat-number">130+</div>
+                            <div class="stat-text">Años de Historia</div>
+                        </div>
+                        <div class="stat-item animated fade-in" style="animation-delay: 0.2s;">
+                            <div class="stat-number">10</div>
+                            <div class="stat-text">Marcas Icónicas</div>
+                        </div>
+                        <div class="stat-item animated fade-in" style="animation-delay: 0.4s;">
+                            <div class="stat-number">1000+</div>
+                            <div class="stat-text">Modelos Legendarios</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="intro-image animated slide-right">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
+                         alt="Historia del Automóvil">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands" id="brands">
+        <div class="container">
+            <h2 class="section-title animated">Marcas Legendarias</h2>
+            
+            <div class="brands-filter animated">
+                <button class="filter-btn active" data-filter="all">Todas</button>
+                <button class="filter-btn" data-filter="europe">Europa</button>
+                <button class="filter-btn" data-filter="usa">USA</button>
+                <button class="filter-btn" data-filter="japan">Japón</button>
+                <button class="filter-btn" data-filter="luxury">Lujo</button>
+            </div>
+            
+            <div class="brands-grid" id="brands-container">
+                <!-- Las tarjetas de marcas se insertarán aquí con JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline" id="timeline">
+        <div class="container">
+            <h2 class="section-title animated">Línea de Tiempo Histórica</h2>
+            
+            <div class="timeline-container">
+                <div class="timeline-item animated fade-in">
+                    <div class="timeline-year">1886</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Primer Automóvil Patentado</h3>
+                        <p>Karl Benz patenta el Benz Patent-Motorwagen, considerado el primer automóvil propulsado por un motor de combustión interna.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animated fade-in" style="animation-delay: 0.2s;">
+                    <div class="timeline-year">1908</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Ford Model T</h3>
+                        <p>Henry Ford introduce el Model T, haciendo los autos accesibles para las masas con la producción en cadena.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animated fade-in" style="animation-delay: 0.4s;">
+                    <div class="timeline-year">1964</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Ford Mustang</h3>
+                        <p>Se presenta el Ford Mustang, creando la categoría de "pony car" y convirtiéndose en un ícono cultural.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animated fade-in" style="animation-delay: 0.6s;">
+                    <div class="timeline-year">1980</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Revolución Japonesa</h3>
+                        <p>Las marcas japonesas como Toyota y Honda dominan el mercado con vehículos confiables y eficientes.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item animated fade-in" style="animation-delay: 0.8s;">
+                    <div class="timeline-year">2008</div>
+                    <div class="timeline-content">
+                        <h3 class="timeline-title">Tesla Roadster</h3>
+                        <p>Tesla Motors lanza el primer auto deportivo totalmente eléctrico, marcando el inicio de la era EV.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <h3>AutoHistoria</h3>
+                    <p>
+                        Un portal dedicado a preservar y compartir la rica historia de la industria automotriz. 
+                        Desde los primeros prototipos hasta las máquinas modernas, celebramos la innovación 
+                        y la pasión por los automóviles.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section footer-links">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="#home">Inicio</a></li>
+                        <li><a href="#intro">Introducción</a></li>
+                        <li><a href="#brands">Marcas</a></li>
+                        <li><a href="#timeline">Línea de Tiempo</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section footer-contact">
+                    <h3> si quieres una pagina como esta contactame</h3>
+                 
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <span>(+504) 9602-7960</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>jh5949504@gmail.com</span>
+                    </div>
+               
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026- SE UN AMANTE DE LOS AUTOS <i class="fas fa-heart" style="color: #e74c3c;"></i>" nunca dejes de amaar alos autos como amas "</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Datos de las marcas de autos
+        const carBrands = [
+            {
+                id: 1,
+                name: "Mercedes-Benz",
+                country: "Alemania",
+                founded: 1926,
+                category: ["europe", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Mercedes-Logo.svg/800px-Mercedes-Logo.svg.png",
+                image: "https://images.unsplash.com/photo-1555212697-194d092e3b8f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Fundada por Karl Benz y Gottlieb Daimler, es considerada la marca de automóviles más antigua del mundo. Conocida por su lujo, innovación y seguridad.",
+                features: ["Primer automóvil patentado", "Pionera en seguridad", "Tecnología de lujo"],
+                founder: "Karl Benz & Gottlieb Daimler",
+                headquarters: "Stuttgart, Alemania"
+            },
+            {
+                id: 2,
+                name: "Ford",
+                country: "Estados Unidos",
+                founded: 1903,
+                category: ["usa"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Ford_logo_flat.svg/800px-Ford_logo_flat.svg.png",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Revolucionó la industria con la producción en cadena del Modelo T. Es sinónimo del sueño americano y la democratización del automóvil.",
+                features: ["Producción en cadena", "Ford Model T", "Mustang icónico"],
+                founder: "Henry Ford",
+                headquarters: "Dearborn, Michigan, USA"
+            },
+            {
+                id: 3,
+                name: "Toyota",
+                country: "Japón",
+                founded: 1937,
+                category: ["japan"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/Toyota_carlogo.svg/800px-Toyota_carlogo.svg.png",
+                image: "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "La marca japonesa más grande del mundo, conocida por su fiabilidad, eficiencia y el revolucionario sistema híbrido Prius.",
+                features: ["Sistema de producción Toyota", "Híbrido Prius", "Fiabilidad legendaria"],
+                founder: "Kiichiro Toyoda",
+                headquarters: "Toyota City, Japón"
+            },
+            {
+                id: 4,
+                name: "Ferrari",
+                country: "Italia",
+                founded: 1939,
+                category: ["europe", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/Ferrari_Logo.svg/800px-Ferrari_Logo.svg.png",
+                image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Sinónimo de velocidad, lujo y exclusividad. Fundada por Enzo Ferrari, es la marca de deportivos más prestigiosa del mundo.",
+                features: ["Fórmula 1 dominante", "Motor V12 legendario", "Exclusividad extrema"],
+                founder: "Enzo Ferrari",
+                headquarters: "Maranello, Italia"
+            },
+            {
+                id: 5,
+                name: "BMW",
+                country: "Alemania",
+                founded: 1916,
+                category: ["europe", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/BMW.svg/800px-BMW.svg.png",
+                image: "https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Conocida como 'Bayerische Motoren Werke', combina lujo, deportividad y tecnología alemana de precisión.",
+                features: ["Propulsión trasera", "Tecnología iDrive", "Serie M deportiva"],
+                founder: "Karl Rapp",
+                headquarters: "Múnich, Alemania"
+            },
+            {
+                id: 6,
+                name: "Chevrolet",
+                country: "Estados Unidos",
+                founded: 1911,
+                category: ["usa"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Chevrolet_logo.svg/800px-Chevrolet_logo.svg.png",
+                image: "https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Fundada por Louis Chevrolet y William C. Durant, es conocida por sus camionetas y muscle cars como el Camaro y Corvette.",
+                features: ["Corvette Stingray", "Camaro icónico", "Silverado robusta"],
+                founder: "Louis Chevrolet",
+                headquarters: "Detroit, Michigan, USA"
+            },
+            {
+                id: 7,
+                name: "Porsche",
+                country: "Alemania",
+                founded: 1931,
+                category: ["europe", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Porsche_logo.svg/800px-Porsche_logo.svg.png",
+                image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Ferdinand Porsche creó esta marca que combina elegancia con alto rendimiento. El 911 es su modelo más icónico.",
+                features: ["911 legendario", "Motor bóxer trasero", "Carreras de resistencia"],
+                founder: "Ferdinand Porsche",
+                headquarters: "Stuttgart, Alemania"
+            },
+            {
+                id: 8,
+                name: "Honda",
+                country: "Japón",
+                founded: 1948,
+                category: ["japan"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/38/Honda.svg/800px-Honda.svg.png",
+                image: "https://images.unsplash.com/photo-1553440569-bcc63803a83d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Comenzó fabricando motocicletas y se convirtió en un gigante automotriz conocido por motores eficientes y fiables.",
+                features: ["Motores VTEC", "Honda Civic", "Tecnología híbrida"],
+                founder: "Soichiro Honda",
+                headquarters: "Tokio, Japón"
+            },
+            {
+                id: 9,
+                name: "Lamborghini",
+                country: "Italia",
+                founded: 1963,
+                category: ["europe", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Lamborghini_Logo.svg/800px-Lamborghini_Logo.svg.png",
+                image: "https://images.unsplash.com/photo-1507136566006-cfc505b114fc?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Fundada por Ferruccio Lamborghini como respuesta a Ferrari. Conocida por diseños audaces y motores V12.",
+                features: ["Diseños extremos", "Motor V12", "Tractorista convertido"],
+                founder: "Ferruccio Lamborghini",
+                headquarters: "Sant'Agata Bolognese, Italia"
+            },
+            {
+                id: 10,
+                name: "Tesla",
+                country: "Estados Unidos",
+                founded: 2003,
+                category: ["usa", "luxury"],
+                logo: "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bd/Tesla_Motors.svg/800px-Tesla_Motors.svg.png",
+                image: "https://images.unsplash.com/photo-1536700503339-1e4b06520771?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+                description: "Revolucionó la industria con vehículos eléctricos de alto rendimiento y tecnología autónoma. Liderada por Elon Musk.",
+                features: ["Vehículos eléctricos", "Autopiloto", "Supercarga rápida"],
+                founder: "Martin Eberhard & Marc Tarpenning",
+                headquarters: "Austin, Texas, USA"
+            }
+        ];
+
+        // Variables globales
+        let currentFilter = 'all';
+
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simular carga
+            simulateLoading();
+            
+            // Renderizar marcas
+            renderBrands();
+            
+            // Configurar eventos
+            setupEventListeners();
+            
+            // Inicializar animaciones
+            initAnimations();
+            
+            // Configurar scroll
+            setupScrollEffects();
+        });
+
+        // Simular carga
+        function simulateLoading() {
+            let progress = 0;
+            const progressBar = document.getElementById('progress');
+            const loader = document.getElementById('loader');
+            
+            const interval = setInterval(() => {
+                progress += Math.random() * 20;
+                if (progress > 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Ocultar loader después de completar
+                    setTimeout(() => {
+                        loader.classList.add('hidden');
+                    }, 500);
+                }
+                progressBar.style.width = progress + '%';
+            }, 100);
+        }
+
+        // Renderizar marcas
+        function renderBrands() {
+            const container = document.getElementById('brands-container');
+            container.innerHTML = '';
+            
+            const filteredBrands = currentFilter === 'all' 
+                ? carBrands 
+                : carBrands.filter(brand => brand.category.includes(currentFilter));
+            
+            filteredBrands.forEach(brand => {
+                const card = document.createElement('div');
+                card.className = 'brand-card animated fade-in';
+                card.dataset.category = brand.category.join(' ');
+                
+                card.innerHTML = `
+                    <div class="brand-image">
+                        <img src="${brand.image}" alt="${brand.name}">
+                        <div class="brand-year">${brand.founded}</div>
+                    </div>
+                    <div class="brand-content">
+                        <div class="brand-logo">
+                            <img src="${brand.logo}" alt="${brand.name} Logo">
+                        </div>
+                        <h3 class="brand-name">${brand.name}</h3>
+                        <div class="brand-country">
+                            <i class="fas fa-globe"></i> ${brand.country}
+                        </div>
+                        <p class="brand-description">${brand.description}</p>
+                        <ul class="brand-features">
+                            ${brand.features.map(feature => `
+                                <li><i class="fas fa-check"></i> ${feature}</li>
+                            `).join('')}
+                        </ul>
+                        <div style="margin-bottom: 15px; font-size: 0.9rem; color: #777;">
+                            <strong>Fundador:</strong> ${brand.founder}<br>
+                            <strong>Sede:</strong> ${brand.headquarters}
+                        </div>
+                        <a href="#" class="brand-link" onclick="showBrandDetails(${brand.id})">
+                            Ver detalles completos <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                `;
+                
+                // Añadir delay de animación
+                card.style.animationDelay = (brand.id * 0.1) + 's';
+                container.appendChild(card);
+            });
+            
+            // Añadir animaciones después de renderizar
+            setTimeout(() => {
+                document.querySelectorAll('.brand-card').forEach(card => {
+                    card.classList.add('fade-in');
+                });
+            }, 100);
+        }
+
+        // Configurar eventos
+        function setupEventListeners() {
+            // Filtros
+            document.querySelectorAll('.filter-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    // Actualizar botones activos
+                    document.querySelectorAll('.filter-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                    
+                    // Aplicar filtro
+                    currentFilter = this.dataset.filter;
+                    renderBrands();
+                });
+            });
+            
+            // Menú móvil
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const navLinks = document.getElementById('nav-links');
+            
+            mobileMenuBtn.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+                this.innerHTML = navLinks.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Cerrar menú al hacer clic en enlace
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', function() {
+                    navLinks.classList.remove('active');
+                    mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+            
+            // Back to top
+            const backToTopBtn = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.style.display = 'flex';
+                } else {
+                    backToTopBtn.style.display = 'none';
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Inicializar animaciones
+        function initAnimations() {
+            // Observador de intersección para animaciones
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observar elementos
+            document.querySelectorAll('.section-title, .intro-text, .intro-image, .timeline-item').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // Configurar efectos de scroll
+        function setupScrollEffects() {
+            const header = document.getElementById('header');
+            
+            window.addEventListener('scroll', function() {
+                if (window.pageYOffset > 100) {
+                    header.classList.add('header-scrolled');
+                } else {
+                    header.classList.remove('header-scrolled');
+                }
+            });
+        }
+
+        // Mostrar detalles de marca
+        function showBrandDetails(brandId) {
+            const brand = carBrands.find(b => b.id === brandId);
+            
+            if (!brand) return;
+            
+            // Crear modal de detalles
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background-color: rgba(0, 0, 0, 0.9);
+                z-index: 2000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                animation: fadeIn 0.3s ease;
+            `;
+            
+            modal.innerHTML = `
+                <div style="
+                    background: white;
+                    border-radius: 15px;
+                    max-width: 800px;
+                    width: 100%;
+                    max-height: 90vh;
+                    overflow-y: auto;
+                    position: relative;
+                ">
+                    <button onclick="this.parentElement.parentElement.remove()" 
+                            style="
+                                position: absolute;
+                                top: 20px;
+                                right: 20px;
+                                background: #e74c3c;
+                                color: white;
+                                border: none;
+                                width: 40px;
+                                height: 40px;
+                                border-radius: 50%;
+                                font-size: 1.5rem;
+                                cursor: pointer;
+                                z-index: 10;
+                            ">
+                        ×
+                    </button>
+                    
+                    <div style="position: relative;">
+                        <img src="${brand.image}" 
+                             alt="${brand.name}" 
+                             style="width: 100%; height: 300px; object-fit: cover; border-radius: 15px 15px 0 0;">
+                        <div style="
+                            position: absolute;
+                            bottom: -30px;
+                            left: 50%;
+                            transform: translateX(-50%);
+                            background: white;
+                            padding: 20px;
+                            border-radius: 10px;
+                            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                            width: 90%;
+                            text-align: center;
+                        ">
+                            <img src="${brand.logo}" 
+                                 alt="${brand.name} Logo" 
+                                 style="height: 50px; margin-bottom: 10px;">
+                            <h3 style="margin: 0; color: #2c3e50;">${brand.name}</h3>
+                            <p style="color: #666; margin: 5px 0;">${brand.country} • Fundada en ${brand.founded}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="padding: 60px 40px 40px;">
+                        <h4 style="color: #2c3e50; margin-bottom: 20px;">Historia Completa</h4>
+                        <p style="line-height: 1.8; color: #555; margin-bottom: 30px;">
+                            ${getBrandFullHistory(brand.id)}
+                        </p>
+                        
+                        <div style="
+                            display: grid;
+                            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+                            gap: 20px;
+                            margin-bottom: 30px;
+                        ">
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                                <div style="font-size: 2rem; color: #e74c3c; margin-bottom: 10px;">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <strong>Fundador</strong><br>
+                                ${brand.founder}
+                            </div>
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                                <div style="font-size: 2rem; color: #e74c3c; margin-bottom: 10px;">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <strong>Sede Central</strong><br>
+                                ${brand.headquarters}
+                            </div>
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 10px;">
+                                <div style="font-size: 2rem; color: #e74c3c; margin-bottom: 10px;">
+                                    <i class="fas fa-calendar-alt"></i>
+                                </div>
+                                <strong>Años de Operación</strong><br>
+                                ${new Date().getFullYear() - brand.founded} años
+                            </div>
+                        </div>
+                        
+                        <h4 style="color: #2c3e50; margin-bottom: 15px;">Modelos Icónicos</h4>
+                        <div style="
+                            display: flex;
+                            gap: 15px;
+                            overflow-x: auto;
+                            padding-bottom: 10px;
+                        ">
+                            ${getBrandModels(brand.id).map(model => `
+                                <div style="
+                                    min-width: 150px;
+                                    background: white;
+                                    border: 1px solid #eee;
+                                    border-radius: 10px;
+                                    padding: 15px;
+                                    text-align: center;
+                                ">
+                                    <div style="font-size: 2rem; color: #3498db; margin-bottom: 10px;">
+                                        <i class="fas fa-car"></i>
+                                    </div>
+                                    <strong>${model.name}</strong><br>
+                                    <small>${model.year}</small>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Cerrar modal al hacer clic fuera
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.remove();
+                }
+            });
+        }
+
+        // Obtener historia completa de la marca
+        function getBrandFullHistory(brandId) {
+            const histories = {
+                1: "Mercedes-Benz tiene sus raíces en la invención del automóvil por Karl Benz en 1886. La fusión de las empresas de Benz y Daimler en 1926 creó la marca que conocemos hoy. Durante décadas, ha sido pionera en innovaciones como el airbag, el sistema de frenos ABS y la suspensión inteligente.",
+                2: "Ford revolucionó la industria con la introducción de la línea de montaje en movimiento en 1913, reduciendo el tiempo de producción del Modelo T de 12 horas a solo 93 minutos. Esta innovación hizo que los automóviles fueran asequibles para la clase media estadounidense, cambiando para siempre la sociedad.",
+                3: "Toyota comenzó como una división textil antes de entrar en la industria automotriz. Su sistema de producción 'Toyota Production System' se convirtió en el estándar mundial para la fabricación eficiente. El Prius, lanzado en 1997, popularizó los vehículos híbridos en todo el mundo.",
+                4: "Ferrari nació de la pasión de Enzo Ferrari por las carreras. Originalmente gestionaba el equipo de Alfa Romeo antes de fundar su propia compañía. El primer Ferrari de carretera, el 125 S, se presentó en 1947. Desde entonces, cada Ferrari combina tecnología de F1 con lujo italiano.",
+                5: "BMW comenzó fabricando motores para aviones durante la Primera Guerra Mundial. Su logo representa una hélice en movimiento contra un cielo azul. La marca se hizo famosa con el 'New Class' en los años 60 y posteriormente con la serie 3, estableciendo el estándar para los sedanes deportivos.",
+                6: "Chevrolet fue fundada en Detroit por el piloto de carreras suizo Louis Chevrolet y el magnate de GM William Durant. El Corvette, presentado en 1953, se convirtió en el primer deportivo americano de fibra de vidrio. La Camaro fue la respuesta de Chevrolet al Ford Mustang.",
+                7: "Ferdinand Porsche diseñó el Volkswagen Escarabajo antes de fundar su propia compañía. El Porsche 356 fue el primer modelo de producción, seguido por el icónico 911 en 1963. Porsche ha ganado las 24 Horas de Le Mans un récord de 19 veces.",
+                8: "Soichiro Honda comenzó fabricando anillos para pistones antes de pasar a motocicletas. La primera motocicleta Honda apareció en 1949 y el primer auto, el S500, en 1963. Honda es conocida por sus motores de alta eficiencia y su éxito en la Fórmula 1.",
+                9: "Ferruccio Lamborghini, un exitoso fabricante de tractores, fundó la compañía después de una discusión con Enzo Ferrari sobre la calidad de los embragues. El primer modelo, el 350 GT, se presentó en 1964. Lamborghini es famosa por sus diseños audaces y puertas de tijera.",
+                10: "Tesla Motors fue fundada por ingenieros que querían demostrar que los autos eléctricos podían ser mejores que los de gasolina. El Roadster de 2008 usaba baterías de laptops para lograr un alcance revolucionario. Tesla ha impulsado la adopción masiva de vehículos eléctricos."
+            };
+            
+            return histories[brandId] || "Historia detallada no disponible.";
+        }
+
+        // Obtener modelos de la marca
+        function getBrandModels(brandId) {
+            const models = {
+                1: [
+                    { name: "300SL Gullwing", year: 1954 },
+                    { name: "Clase S", year: 1972 },
+                    { name: "G-Class", year: 1979 },
+                    { name: "AMG GT", year: 2014 }
+                ],
+                2: [
+                    { name: "Model T", year: 1908 },
+                    { name: "Mustang", year: 1964 },
+                    { name: "F-150", year: 1975 },
+                    { name: "GT", year: 2004 }
+                ],
+                3: [
+                    { name: "Corolla", year: 1966 },
+                    { name: "Land Cruiser", year: 1951 },
+                    { name: "Prius", year: 1997 },
+                    { name: "Supra", year: 1978 }
+                ],
+                4: [
+                    { name: "250 GTO", year: 1962 },
+                    { name: "F40", year: 1987 },
+                    { name: "Enzo", year: 2002 },
+                    { name: "LaFerrari", year: 2013 }
+                ],
+                5: [
+                    { name: "Serie 3", year: 1975 },
+                    { name: "M3", year: 1986 },
+                    { name: "X5", year: 1999 },
+                    { name: "i8", year: 2014 }
+                ],
+                6: [
+                    { name: "Corvette", year: 1953 },
+                    { name: "Camaro", year: 1966 },
+                    { name: "Impala", year: 1958 },
+                    { name: "Silverado", year: 1999 }
+                ],
+                7: [
+                    { name: "911", year: 1963 },
+                    { name: "Cayenne", year: 2002 },
+                    { name: "Panamera", year: 2009 },
+                    { name: "Taycan", year: 2019 }
+                ],
+                8: [
+                    { name: "Civic", year: 1972 },
+                    { name: "Accord", year: 1976 },
+                    { name: "NSX", year: 1990 },
+                    { name: "CR-V", year: 1995 }
+                ],
+                9: [
+                    { name: "Miura", year: 1966 },
+                    { name: "Countach", year: 1974 },
+                    { name: "Diablo", year: 1990 },
+                    { name: "Aventador", year: 2011 }
+                ],
+                10: [
+                    { name: "Roadster", year: 2008 },
+                    { name: "Model S", year: 2012 },
+                    { name: "Model 3", year: 2017 },
+                    { name: "Cybertruck", year: 2023 }
+                ]
+            };
+            
+            return models[brandId] || [{ name: "Modelos variados", year: "Varios" }];
+        }
+    </script>
+</body>
+</html>
